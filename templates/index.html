@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Consulta de CEP</title>
+</head>
+
+<body>
+
+     <h1>Consulta de CEP</h1>
+    <form action="/buscarcep" method="POST">
+
+     <label>Digite seu CEP:</label>
+
+     <input type="text" name="cep">
+
+     <button type="submit">Buscar</button>
+
+    </form>
+    {% if dados %}
+
+   <h2>Endereço encontrado:</h2>
+
+    <p>CEP: {{ dados.cep }}</p>
+    <p>Logradouro: {{ dados.logradouro }}</p>
+    <p>Bairro: {{ dados.bairro }}</p>
+    <p>Cidade: {{ dados.localidade }}</p>
+    <p>Estado: {{ dados.uf }}</p>
+
+{% endif %}
+</body>
+</html>
